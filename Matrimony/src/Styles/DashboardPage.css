@@ -1,0 +1,217 @@
+/* === Dashboard Page Styles === */
+.dashboard-page {
+  min-height: 100vh;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f8f9fa;
+}
+
+.dashboard-page-container {
+  flex: 1;
+  padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Welcome Banner */
+.dashboard-welcome {
+  background: linear-gradient(135deg, #c03966, #f87272);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 80px;
+  margin-bottom: 25px;
+}
+.dashboard-welcome h2 {
+  margin: 0 0 5px 0;
+}
+.dashboard-welcome-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Stats */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+.dashboard-stat-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.dashboard-stat-card h3 {
+  margin: 5px 0;
+}
+.dashboard-stat-card p {
+  color: #777;
+  margin: 0;
+}
+.dashboard-icon {
+  color: #dc2626;
+}
+
+/* Grid 2 */
+.dashboard-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+@media (max-width: 768px) {
+  .dashboard-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card */
+.dashboard-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.dashboard-card h4 {
+  margin-bottom: 15px;
+}
+
+/* Recent Interests */
+.dashboard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dashboard-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f3f3f3;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.dashboard-list-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dashboard-list-left img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.dashboard-list-right {
+  text-align: right;
+}
+.dashboard-badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+.dashboard-badge.accepted {
+  background: #22c55e;
+  color: white;
+}
+.dashboard-badge.pending {
+  background: #facc15;
+  color: black;
+}
+
+/* Suggested Profiles */
+.dashboard-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.dashboard-profile-card {
+  display: flex;
+  gap: 12px;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+}
+.dashboard-profile-card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.dashboard-profile-info {
+  flex: 1;
+}
+.dashboard-profile-info h5 {
+  margin: 0 0 4px;
+}
+.dashboard-profile-info small {
+  display: block;
+  color: #555;
+  margin-bottom: 3px;
+}
+.dashboard-profile-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Buttons */
+.dashboard-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.dashboard-btn-light {
+  background: white;
+  color: #dc2626;
+}
+.dashboard-btn-outline {
+  border: 1px solid #dc2626;
+  color: #dc2626;
+  background: transparent;
+}
+.dashboard-btn-outline:hover {
+  background: #dc2626;
+  color: white;
+}
+.dashboard-btn-pink {
+  background: #dc2626;
+  border: none;
+  color: white;
+}
+.dashboard-btn-pink:hover {
+  background: #b91c1c;
+}
+
+/* Empty state */
+.dashboard-empty {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+/* Loading */
+.dashboard-loading {
+  text-align: center;
+  padding: 20px;
+  color: #dc2626;
+}
+
+/* Text Center */
+.dashboard-text-center {
+  text-align: center;
+  margin-top: 10px;
+}

@@ -1,0 +1,103 @@
+/* Container for the horoscope matching page */
+.horoscope-page {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdf6f9; /* subtle light pink background */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Profile selection section */
+.profile-selection {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.profile-selection label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 16px;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: border 0.3s ease;
+}
+
+select:focus {
+  border-color: #ff4d6d;
+  outline: none;
+}
+
+/* Grid for horoscope matches */
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+/* Individual match card */
+.match-card {
+  border: 1px solid #eee;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.match-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.match-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #ff4d6d;
+  font-size: 18px;
+}
+
+.match-card p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Button styling */
+.btn-pink {
+  background-color: #ff4d6d;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-pink:hover {
+  background-color: #ff1a4b;
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .horoscope-page {
+    padding: 20px 15px;
+  }
+
+  .match-card {
+    padding: 15px;
+  }
+}

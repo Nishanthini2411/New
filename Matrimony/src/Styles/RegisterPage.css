@@ -1,0 +1,145 @@
+.register-page {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.navbar {
+  width: 100%;
+  background-color: #fff;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #e91e63;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.navbar-login span { margin-right: 0.5rem; }
+
+.btn-outline-pink {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #e91e63;
+  color: #e91e63;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+.btn-outline-pink:hover { background-color: #e91e63; color: #fff; }
+
+/* Main single card */
+.register-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  padding: 2rem;
+  margin: 2rem auto;
+  width: 100%;
+  max-width: 800px;
+  text-align: left;
+}
+
+/* Progress steps */
+.progress-steps {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  gap: 2rem;
+}
+.progress-steps .step {
+  text-align: center;
+  color: #aaa;
+}
+.progress-steps .step.active { color: #e91e63; font-weight: 600; }
+.progress-steps .icon {
+  width: 30px; height: 30px;
+  background: #eee;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.3rem;
+}
+.progress-steps .step.active .icon {
+  background: #e91e63; color: #fff;
+}
+
+.form-title {
+  margin-bottom: 1rem;
+  color: #e91e63;
+  text-align: center;
+}
+
+.form-step h4 { margin-bottom: 1rem; color: #333; }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.col { flex: 1 1 calc(50% - 1rem); display: flex; flex-direction: column; }
+.col-full { flex: 1 1 100%; display: flex; flex-direction: column; }
+
+label {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+}
+input, select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  outline: none;
+}
+input:focus, select:focus { border-color: #e91e63; }
+
+.form-nav {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+}
+
+.btn-pink {
+  background-color: #e91e63;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-pink:hover { background-color: #d81b60; }
+
+.btn-outline-secondary {
+  border: 1px solid #888;
+  background: #fff;
+  color: #333;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-outline-secondary:hover { background: #f1f1f1; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .row { flex-direction: column; }
+  .col { flex: 1 1 100%; }
+  .progress-steps { flex-direction: column; align-items: center; }
+}

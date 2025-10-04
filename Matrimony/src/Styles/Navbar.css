@@ -1,0 +1,21 @@
+/* Make navbar shorter */
+.custom-navbar {
+  padding-top: 0.25rem;   /* top padding */
+  padding-bottom: 0.25rem; /* bottom padding */
+}
+
+/* Reduce brand font size */
+.custom-navbar .navbar-brand {
+  font-size: 1rem;
+}
+
+/* Reduce nav-link padding & font-size */
+.custom-navbar .nav-link {
+  padding: 0.25rem 0.5rem; 
+  font-size: 0.875rem; 
+}
+
+/* Optional: reduce gap between brand icon and text */
+.custom-navbar .navbar-brand svg {
+  margin-right: 0.25rem;
+}
