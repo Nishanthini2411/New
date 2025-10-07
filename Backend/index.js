@@ -148,26 +148,85 @@ app.post("/signup", async (req, res) => {
   }
 });
 
+
+app.get("/profile", authMiddleware, async (req, res) => {
+  const userId = req.userId;
+
+  try {
+    // Fetch profile
+    const [profileRows] = await db.promise().query(
+      `SELECT * FROM profiles WHERE user_id = ?`,
+      [userId]
+    );
+    if (profileRows.length === 0) return res.status(404).json({ error: "Profile not found" });
+
+    const profile = profileRows[0];
+
+    // Fetch preferences
+    const [prefRows] = await db.promise().query(
+      `SELECT * FROM preferences WHERE user_id = ?`,
+      [userId]
+    );
+    const preferences = prefRows[0] || {};
+
+    res.json({ ...profile, preferences });
+  } catch (err) {
+    console.error("Profile fetch error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+
 // ------------------ Login ------------------
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
-  if (!email || !password)
-    return res.status(400).json({ error: "Email & Password required" });
+
+  // Validate required fields
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required" });
+  }
 
   try {
-    const [rows] = await db.promise().query("SELECT * FROM users WHERE email=?", [email]);
-    if (!rows.length) return res.status(400).json({ error: "User not found" });
+    // Fetch user by email
+    const [rows] = await db.promise().query(
+      "SELECT id, password_hash FROM users WHERE email = ?",
+      [email]
+    );
+
+    if (rows.length === 0) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
 
     const user = rows[0];
-    const isMatch = await bcrypt.compare(password, user.password_hash);
-    if (!isMatch) return res.status(400).json({ error: "Incorrect password" });
 
+    // Compare password
+    const isMatch = await bcrypt.compare(password, user.password_hash);
+    if (!isMatch) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+
+    // Generate JWT token
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: "7d" });
-    res.json({ message: "Login successful", token, userId: user.id });
+
+    // Fetch user's profile
+    const [profileRows] = await db.promise().query(
+      "SELECT * FROM profiles WHERE user_id = ?",
+      [user.id]
+    );
+    const profile = profileRows[0] || null;
+
+    res.status(200).json({
+      message: "Login successful",
+      userId: user.id,
+      token,
+      profile,
+    });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error("Login error:", err);
+    res.status(500).json({ error: "Server error: " + err.message });
   }
 });
+
 
 // ------------------ Dashboard Stats ------------------
 app.get("/api/dashboard/stats", authMiddleware, async (req, res) => {
