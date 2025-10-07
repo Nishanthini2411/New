@@ -70,7 +70,7 @@ export default function Navbar() {
                 </NavLink>
               </li>
              
-              {/* Horoscope Matching Link */}
+              {/* Horoscope Matching Link
               <li className="nav-item">
                 <NavLink
                   to="/horoscope-matching"
@@ -80,7 +80,7 @@ export default function Navbar() {
                 >
                   Horoscope Matching
                 </NavLink>
-              </li>
+              </li> */}
               <li className="nav-item">
                 <NavLink
                   to="/"

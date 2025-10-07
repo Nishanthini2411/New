@@ -16,8 +16,8 @@ export default function PremiumUsers() {
         occupation: "Doctor",
         education: "MBBS",
         caste: "Brahmin",
-        image:
-          "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400",
+         image:
+           "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400",
       },
       {
         id: 102,
@@ -27,9 +27,9 @@ export default function PremiumUsers() {
         occupation: "Software Engineer",
         education: "M.Tech",
         caste: "Punjabi",
-        image:
-          "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400",
-      },
+         image:
+         "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400",
+       },
     ]);
   }, []);
 

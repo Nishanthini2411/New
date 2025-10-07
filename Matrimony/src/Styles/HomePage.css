@@ -1,143 +1,92 @@
-/* HomePage.css */
-
-/* General Page Styles */
-body, html {
-  margin: 0;
-  padding: 0;
-  font-family: 'Inter', sans-serif;
-  scroll-behavior: smooth;
+/* Hero Section Animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Navbar */
-.navbar {
-  padding: 1rem 0;
-  transition: all 0.3s ease;
-  z-index: 999;
-}
-
-.navbar-brand {
-  font-size: 1.5rem;
-}
-
-.navbar-toggler {
-  outline: none;
-}
-
-/* Hero Section */
-section.bg-gradient-to-br {
-  min-height: 80vh;
+section.bg-gradient-to-br h1,
+section.bg-gradient-to-br p,
+section.bg-gradient-to-br .btn {
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
 }
 
 section.bg-gradient-to-br h1 {
-  line-height: 1.2;
+  animation-delay: 0.3s;
 }
 
-section.bg-gradient-to-br .btn-pink-600 {
-  background-color: #ec4899;
-  border: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+section.bg-gradient-to-br p {
+  animation-delay: 0.6s;
+}
+
+section.bg-gradient-to-br .btn-pink-600,
+section.bg-gradient-to-br .btn-outline-pink-600 {
+  animation-delay: 0.9s;
+}
+
+/* Image float effect */
+section.bg-gradient-to-br img {
+  animation: floatImage 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatImage {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-15px); }
+}
+
+/* Feature Cards Animation */
+section.py-5 .card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+section.py-5 .card:nth-child(1) { animation-delay: 0.2s; }
+section.py-5 .card:nth-child(2) { animation-delay: 0.4s; }
+section.py-5 .card:nth-child(3) { animation-delay: 0.6s; }
+
+section.py-5 .card:hover {
+  transform: scale(1.05);
+}
+
+section.bg-light .card {
+  opacity: 0;
+  transform: translateX(50px);
+  animation: fadeInLeft 0.8s forwards;
+}
+
+section.bg-light .card:nth-child(2n) {
+  transform: translateX(-50px);
+}
+
+section.bg-light .card:nth-child(1) { animation-delay: 0.3s; }
+section.bg-light .card:nth-child(2) { animation-delay: 0.6s; }
+
+@keyframes fadeInLeft {
+  0% { opacity: 0; transform: translateX(50px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.navbar {
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 section.bg-gradient-to-br .btn-pink-600:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(236, 72, 153, 0.3);
-}
-
-section.bg-gradient-to-br .btn-outline-pink-600 {
-  border: 2px solid #ec4899;
-  color: #ec4899;
-  transition: all 0.3s ease;
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.5);
 }
 
 section.bg-gradient-to-br .btn-outline-pink-600:hover {
-  background-color: #ec4899;
-  color: #fff;
-}
-
-/* Features Section */
-section.py-5 .card {
-  border-radius: 1rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-section.py-5 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-section.py-5 .card-body svg {
-  width: 48px;
-  height: 48px;
-  color: #ec4899;
-}
-
-section.py-5 h5 {
-  margin-top: 1rem;
-  font-size: 1.2rem;
-}
-
-/* Testimonials Section */
-section.bg-light .card {
-  border-radius: 1rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-section.bg-light .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-}
-
-section.bg-light .card-body img {
-  object-fit: cover;
-}
-
-section.bg-light .text-warning svg {
-  color: #facc15; /* golden stars */
-}
-
-/* Footer */
-footer {
-  background-color: #1f2937; /* dark bg */
-  color: #d1d5db;
-  padding-top: 3rem;
-}
-
-footer a {
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-footer a:hover {
-  color: #ec4899;
-}
-
-footer hr {
-  margin: 1.5rem 0;
-}
-
-/* Responsive Adjustments */
-@media (max-width: 992px) {
-  section.bg-gradient-to-br .col-lg-6 {
-    text-align: center !important;
-    align-items: center !important;
-  }
-
-  section.bg-gradient-to-br .col-lg-5 {
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 576px) {
-  section.bg-gradient-to-br h1 {
-    font-size: 2rem;
-  }
-
-  section.bg-gradient-to-br .btn-lg {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9rem;
-  }
-
-  section.py-5 .card {
-    width: 100% !important;
-  }
+  transform: scale(1.05);
 }

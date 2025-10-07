@@ -6,34 +6,54 @@ import "../Styles/Login.css";
 export default function LoginPage() {
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
   const [showSuccess, setShowSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("registered") === "true") {
-      setShowSuccess(true);
-    }
+    if (urlParams.get("registered") === "true") setShowSuccess(true);
   }, []);
 
   const handleInputChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
- const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
-    // simulate login success (replace with your API call)
-    setTimeout(() => {
-      localStorage.setItem("role", formData.email === "harnisha@gmail.com" ? "admin" : "user");
-      navigate("/dashboard");
+    try {
+      const response = await fetch("http://localhost:5000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Login failed");
+        setLoading(false);
+        return;
+      }
+
+      // Save JWT and userId
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("userId", data.userId);
+
+      // Redirect based on role
+      if (data.role === "admin") navigate("/admin");
+      else navigate("/dashboard");
+
+    } catch (err) {
+      console.error("Login error:", err);
+      setError("Server error. Please try again.");
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -54,6 +74,10 @@ export default function LoginPage() {
                 <div className="alert alert-success">
                   <strong>Registration successful!</strong> Please log in.
                 </div>
+              )}
+
+              {error && (
+                <div className="alert alert-danger">{error}</div>
               )}
 
               <h2 className="mb-2">Welcome Back</h2>
@@ -97,9 +121,7 @@ export default function LoginPage() {
                 <div className="d-flex justify-content-between align-items-center mb-4">
                   <div className="form-check">
                     <input className="form-check-input" type="checkbox" id="rememberMe" />
-                    <label className="form-check-label" htmlFor="rememberMe">
-                      Remember me
-                    </label>
+                    <label className="form-check-label" htmlFor="rememberMe">Remember me</label>
                   </div>
                   <Link to="/forgot-password">Forgot Password?</Link>
                 </div>

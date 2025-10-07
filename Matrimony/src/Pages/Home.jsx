@@ -1,8 +1,14 @@
 import { Heart, Shield, Users, Search, Star, ArrowRight, Menu, User } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function HomePage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  
+
+  // Simulated login status (you can replace this with context or auth state)
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
   const features = [
     {
@@ -23,7 +29,6 @@ export default function HomePage() {
   ];
 
   const testimonials = [
-    
     {
       name: "Priya & Arjun",
       location: "Mumbai",
@@ -37,6 +42,16 @@ export default function HomePage() {
       image: "https://images.pexels.com/photos/1024992/pexels-photo-1024992.jpeg?auto=compress&cs=tinysrgb&w=400"
     }
   ];
+
+  // Handle search button click
+  const handleBrowseProfiles = () => {
+    if (isLoggedIn) {
+      navigate("/search");
+    } else {
+      alert("Please login first to browse profiles!");
+      navigate("/login");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -57,110 +72,108 @@ export default function HomePage() {
           <div className={`collapse navbar-collapse ${isMenuOpen ? "show" : ""}`}>
             <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
               <li className="nav-item"><a className="nav-link" href="/">Home</a></li>
-              {/* <li className="nav-item"><a className="nav-link" href="/search">Search</a></li> */}
               <li className="nav-item"><a className="nav-link" href="/storiespage">Success Stories</a></li>
               <li className="nav-item"><a className="nav-link" href="/login">Login</a></li>
-              {/* <li className="nav-item">
-                <a className="btn btn-pink-600 text-white px-4 py-2 rounded" href="/register">Register Free</a>
-              </li> */}
             </ul>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-<section className="bg-gradient-to-br from-pink-50 to-purple-50 pt-5 mt-5">
-  <div className="container py-5">
-    <div className="row align-items-end">
-      {/* Left Text - Positioned at Bottom */}
-      <div className="col-lg-6 d-flex align-items-end">
-        <div className="pb-4">
-          <h1 className="display-4 fw-bold text-dark mb-4">
-            Find Your Perfect <span className="text-pink-600">Life Partner</span>
-          </h1>
-          <p className="lead text-muted mb-4">
-            Join thousands of verified profiles and find your soulmate.
-          </p>
-          <div className="d-flex flex-column flex-sm-row gap-3">
-            <a href="/register" className="btn btn-pink-600 btn-lg text-white px-4 py-3">
-              Register Free <ArrowRight className="ms-2" size={20} />
-            </a>
-            <a href="/search" className="btn btn-outline-pink-600 btn-lg px-4 py-3">Browse Profiles</a>
-          </div>
-        </div>
-      </div>
-      {/* Right Image */}
-      <div className="col-lg-5 text-center">
-        <img
-          src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800"
-          alt="Happy couple"
-          className="img-fluid rounded-3 shadow-lg"
-        />
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Features */}
-<section className="py-5">
-  <div className="container">
-    <div className="d-flex justify-content-center flex-wrap gap-5">
-      {features.map((feature, index) => (
-        <div
-          key={index}
-          className="card border-0 shadow-sm text-center"
-          style={{ width: "250px" }}
-        >
-          <div className="card-body">
-            {feature.icon}
-            <h5 className="fw-bold mt-3">{feature.title}</h5>
-            <p className="text-muted">{feature.description}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-
-
-      {/* Success Stories */}
-    <section className="py-5 bg-light">
-  <div className="container">
-    <div className="d-flex justify-content-center flex-wrap gap-4">
-      {testimonials.map((t, i) => (
-        <div
-          key={i}
-          className="card shadow-sm h-100 border-0"
-          style={{ flex: "1 1 45%", minWidth: "300px" }}
-        >
-          <div className="card-body">
-            <div className="d-flex align-items-center mb-3">
-              <img
-                src={t.image}
-                alt={t.name}
-                className="rounded-circle me-3"
-                width="60"
-                height="60"
-              />
-              <div>
-                <h6 className="fw-bold mb-0">{t.name}</h6>
-                <small className="text-muted">{t.location}</small>
+      <section className="bg-gradient-to-br from-pink-50 to-purple-50 pt-5 mt-5">
+        <div className="container py-5">
+          <div className="row align-items-end">
+            {/* Left Text */}
+            <div className="col-lg-6 d-flex align-items-end">
+              <div className="pb-4">
+                <h1 className="display-4 fw-bold text-dark mb-4">
+                  Find Your Perfect <span className="text-pink-600">Life Partner</span>
+                </h1>
+                <p className="lead text-muted mb-4">
+                  Join thousands of verified profiles and find your soulmate.
+                </p>
+                <div className="d-flex flex-column flex-sm-row gap-3">
+                  <a href="/register" className="btn btn-pink-600 btn-lg text-white px-4 py-3">
+                    Register Free <ArrowRight className="ms-2" size={20} />
+                  </a>
+                  <button
+                    onClick={handleBrowseProfiles}
+                    className="btn btn-outline-pink-600 btn-lg px-4 py-3"
+                  >
+                    Browse Profiles
+                  </button>
+                </div>
               </div>
             </div>
-            <p className="text-muted">"{t.story}"</p>
-            <div className="text-warning">
-              {[...Array(5)].map((_, j) => (
-                <Star key={j} size={16} fill="currentColor" />
-              ))}
+            {/* Right Image */}
+            <div className="col-lg-5 text-center">
+              <img
+                src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Happy couple"
+                className="img-fluid rounded-3 shadow-lg"
+              />
             </div>
           </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
+      {/* Features Section */}
+      <section className="py-5">
+        <div className="container">
+          <div className="d-flex justify-content-center flex-wrap gap-5">
+            {features.map((feature, index) => (
+              <div
+                key={index}
+                className="card border-0 shadow-sm text-center"
+                style={{ width: "250px" }}
+              >
+                <div className="card-body">
+                  {feature.icon}
+                  <h5 className="fw-bold mt-3">{feature.title}</h5>
+                  <p className="text-muted">{feature.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories */}
+      <section className="py-5 bg-light">
+        <div className="container">
+          <div className="d-flex justify-content-center flex-wrap gap-4">
+            {testimonials.map((t, i) => (
+              <div
+                key={i}
+                className="card shadow-sm h-100 border-0"
+                style={{ flex: "1 1 45%", minWidth: "300px" }}
+              >
+                <div className="card-body">
+                  <div className="d-flex align-items-center mb-3">
+                    <img
+                      src={t.image}
+                      alt={t.name}
+                      className="rounded-circle me-3"
+                      width="60"
+                      height="60"
+                    />
+                    <div>
+                      <h6 className="fw-bold mb-0">{t.name}</h6>
+                      <small className="text-muted">{t.location}</small>
+                    </div>
+                  </div>
+                  <p className="text-muted">"{t.story}"</p>
+                  <div className="text-warning">
+                    {[...Array(5)].map((_, j) => (
+                      <Star key={j} size={16} fill="currentColor" />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="bg-dark text-light py-5">
@@ -177,7 +190,6 @@ export default function HomePage() {
               <h6 className="fw-bold text-white">Quick Links</h6>
               <ul className="list-unstyled">
                 <li><a href="/" className="text-light opacity-75">Home</a></li>
-                {/* <li><a href="/search" className="text-light opacity-75">Search</a></li> */}
                 <li><a href="/login" className="text-light opacity-75">Login</a></li>
                 <li><a href="/register" className="text-light opacity-75">Register</a></li>
               </ul>

@@ -7,11 +7,13 @@ import DashboardPage from "./Pages/DashboardPage";
 import SearchPage from "./Pages/SearchPage";
 import ProfilePage from "./Pages/ProfilePage";
 import HomePage from "./Pages/Home.jsx";
+import StoriesPage from "./Pages/StoriesPage.jsx";
 import PremiumUsers from "./Pages/PremiumUsers";
-import HoroscopeMatching from "./Pages/HoroscopeMatching.jsx";
+// import HoroscopeMatching from "./Pages/HoroscopeMatching.jsx";
 import { useState } from "react";
 import DashboardHome from "./Components/DashboardHome.jsx";
 import UserManagement from "./Components/UserManagement.jsx";
+import AdminSettings from "./Components/AdminSettings.jsx";
 
 // Layout component
 function Layout({ children }) {
@@ -49,18 +51,21 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/storiespage" element={<StoriesPage/>} />
 
           {/* Protected Pages */}
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/premiumuser" element={<PremiumUsers />} />
-          <Route path="/horoscope-matching" element={<HoroscopeMatching />} />
+          {/* <Route path="/horoscope-matching" element={<HoroscopeMatching />} /> */}
 
           {/* admin */}
 
           <Route path="/dashboardhome" element={<DashboardHome />} />
           <Route path="/usermanagement" element={<UserManagement />} />
+          <Route path="/adminsettings" element={<AdminSettings />} />
+
 
 
         </Routes>

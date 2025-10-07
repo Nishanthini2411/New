@@ -22,9 +22,9 @@ export default function SearchPage() {
         religion: "Hindu",
         caste: "Brahmin",
         height: "5'5\"",
-        image:
+       image:
           "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400",
-      },
+       },
       {
         id: 2,
         firstName: "Rohan",
@@ -41,14 +41,14 @@ export default function SearchPage() {
         religion: "Hindu",
         caste: "Kshatriya",
         height: "5'10\"",
-        image:
-          "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400",
-      },
-      // Add more profiles here...
+         image:
+       "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400",
+       },
     ]);
   }, []);
 
   const sendInterest = (id) => alert(`Interest sent to profile ${id}`);
+  const sendMessage = (id) => alert(`Message sent to profile ${id}`);
   const viewProfile = (id) => alert(`Viewing full profile ${id}`);
 
   const filteredProfiles = profiles.filter((profile) => {
@@ -67,6 +67,19 @@ export default function SearchPage() {
 
     return false;
   });
+
+  const buttonStyle = {
+    width: "180px",
+    padding: "14px 0",
+    fontSize: "16px",
+    fontWeight: "600",
+    borderRadius: "30px",
+    cursor: "pointer",
+    transition: "all 0.3s ease",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  };
 
   return (
     <div
@@ -197,16 +210,10 @@ export default function SearchPage() {
                     <button
                       onClick={() => viewProfile(profile.id)}
                       style={{
-                        flex: 1,
+                        ...buttonStyle,
                         background: "#fff",
                         color: "#E91E63",
                         border: "2px solid #E91E63",
-                        borderRadius: "30px",
-                        padding: "16px 45px",
-                        fontSize: "17px",
-                        fontWeight: "600",
-                        cursor: "pointer",
-                        transition: "all 0.3s ease",
                       }}
                       onMouseOver={(e) => {
                         e.target.style.background = "#E91E63";
@@ -219,26 +226,16 @@ export default function SearchPage() {
                         e.target.style.transform = "scale(1)";
                       }}
                     >
-                      View Full Profile
+                      View Profile
                     </button>
 
                     <button
                       onClick={() => sendInterest(profile.id)}
                       style={{
-                        flex: 1,
+                        ...buttonStyle,
                         background: "#E91E63",
                         color: "white",
                         border: "none",
-                        borderRadius: "30px",
-                        padding: "16px 45px",
-                        fontSize: "17px",
-                        fontWeight: "600",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "8px",
-                        transition: "all 0.3s ease",
                       }}
                       onMouseOver={(e) => {
                         e.target.style.background = "#C2185B";
@@ -249,7 +246,27 @@ export default function SearchPage() {
                         e.target.style.transform = "scale(1)";
                       }}
                     >
-                       Send Interest
+                      Send Interest
+                    </button>
+
+                    <button
+                      onClick={() => sendMessage(profile.id)}
+                      style={{
+                        ...buttonStyle,
+                        background: "#03A9F4",
+                        color: "white",
+                        border: "none",
+                      }}
+                      onMouseOver={(e) => {
+                        e.target.style.background = "#0288D1";
+                        e.target.style.transform = "scale(1.05)";
+                      }}
+                      onMouseOut={(e) => {
+                        e.target.style.background = "#03A9F4";
+                        e.target.style.transform = "scale(1)";
+                      }}
+                    >
+                      Send Message
                     </button>
                   </div>
                 </div>

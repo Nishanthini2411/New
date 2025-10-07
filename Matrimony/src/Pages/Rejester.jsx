@@ -7,7 +7,6 @@ import "../Styles/RegisterPage.css";
 export default function RegisterPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
-    // Step 1
     firstName: "",
     lastName: "",
     email: "",
@@ -15,8 +14,6 @@ export default function RegisterPage() {
     confirmPassword: "",
     phone: "",
     gender: "",
-
-    // Step 2
     dateOfBirth: "",
     timeOfBirth: "",
     placeOfBirth: "",
@@ -25,18 +22,18 @@ export default function RegisterPage() {
     caste: "",
     maritalStatus: "",
     occupation: "",
-
-    // Family Details
+    horoscope: "",
     fatherName: "",
     fatherOccupation: "",
     motherName: "",
     motherOccupation: "",
-    siblings: "",
+    elderBrothers: "",
+    elderSisters: "",
+    youngerBrothers: "",
+    youngerSisters: "",
     familyType: "",
     familyValues: "",
     familyIncome: "",
-
-    // Step 3
     city: "",
     state: "",
     country: "India",
@@ -50,9 +47,7 @@ export default function RegisterPage() {
   const handleInputChange = (field, value) =>
     setFormData((prev) => ({ ...prev, [field]: value }));
 
-  const validateEmail = (email) => {
-    return email.includes("@") && email.includes(".");
-  };
+  const validateEmail = (email) => email.includes("@") && email.includes(".");
 
   const validateStep = () => {
     switch (currentStep) {
@@ -77,7 +72,6 @@ export default function RegisterPage() {
           formData.fatherOccupation &&
           formData.motherName &&
           formData.motherOccupation &&
-          formData.siblings &&
           formData.familyType &&
           formData.familyValues
         );
@@ -111,25 +105,22 @@ export default function RegisterPage() {
       toast.error("Please fill all required fields.");
       return;
     }
-
     if (!validateEmail(formData.email)) {
       toast.error("Email must contain '@' and '.'");
       return;
     }
-
     if (formData.password !== formData.confirmPassword) {
       toast.error("Passwords do not match");
       return;
     }
 
     setLoading(true);
-
-    // Map frontend fields to backend expected fields
     const payload = {
       ...formData,
       dob: formData.dateOfBirth,
       timeOfBirth: formData.timeOfBirth,
       placeOfBirth: formData.placeOfBirth,
+      horoscope: formData.horoscope,
     };
 
     try {
@@ -263,7 +254,9 @@ export default function RegisterPage() {
                   <input
                     type="tel"
                     value={formData.phone}
-                    onChange={(e) => handleInputChange("phone", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("phone", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -271,7 +264,9 @@ export default function RegisterPage() {
                   <label>Gender *</label>
                   <select
                     value={formData.gender}
-                    onChange={(e) => handleInputChange("gender", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("gender", e.target.value)
+                    }
                     required
                   >
                     <option value="">Select Gender</option>
@@ -288,7 +283,6 @@ export default function RegisterPage() {
             <div className="form-step">
               <h4>Personal & Family Details</h4>
               <div className="row">
-                {/* Personal */}
                 <div className="col">
                   <label>Date of Birth *</label>
                   <input
@@ -300,8 +294,9 @@ export default function RegisterPage() {
                     required
                   />
                 </div>
+
                 <div className="col">
-                  <label>Time of Birth *</label>
+                  <label>Time of Birth</label>
                   <input
                     type="time"
                     value={formData.timeOfBirth}
@@ -310,6 +305,7 @@ export default function RegisterPage() {
                     }
                   />
                 </div>
+
                 <div className="col">
                   <label>Place of Birth *</label>
                   <input
@@ -318,34 +314,47 @@ export default function RegisterPage() {
                     onChange={(e) =>
                       handleInputChange("placeOfBirth", e.target.value)
                     }
+                    required
                   />
                 </div>
+
+                {/* Height */}
                 <div className="col">
-                  <label>Height</label>
-                  <select
+                  <label>Height *</label>
+                  <input
+                    list="heights"
                     value={formData.height}
-                    onChange={(e) => handleInputChange("height", e.target.value)}
-                  >
-                    <option value="">Select Height</option>
-                    <option value="5'4">5'4"</option>
-                    <option value="5'6">5'6"</option>
-                    <option value="5'8">5'8"</option>
-                    <option value="6'0">6'0"</option>
-                  </select>
+                    onChange={(e) =>
+                      handleInputChange("height", e.target.value)
+                    }
+                    placeholder="Select or type height"
+                    required
+                  />
+                  <datalist id="heights">
+                    {["5'0", "5'2", "5'4", "5'6", "5'8", "6'0"].map((h) => (
+                      <option key={h} value={h} />
+                    ))}
+                  </datalist>
                 </div>
+
+                {/* Religion dropdown fixed */}
                 <div className="col">
                   <label>Religion *</label>
                   <select
                     value={formData.religion}
-                    onChange={(e) => handleInputChange("religion", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("religion", e.target.value)
+                    }
                     required
                   >
                     <option value="">Select Religion</option>
-                    <option value="hindu">Hindu</option>
-                    <option value="muslim">Muslim</option>
-                    <option value="christian">Christian</option>
+                    <option value="Hindu">Hindu</option>
+                    <option value="Islam">Islam</option>
+                    <option value="Christianity">Christianity</option>
+                    <option value="Buddhism">Buddhism</option>
                   </select>
                 </div>
+
                 <div className="col">
                   <label>Caste</label>
                   <input
@@ -355,6 +364,7 @@ export default function RegisterPage() {
                     placeholder="Optional"
                   />
                 </div>
+
                 <div className="col">
                   <label>Marital Status *</label>
                   <select
@@ -368,9 +378,9 @@ export default function RegisterPage() {
                     <option value="single">Single</option>
                     <option value="divorced">Divorced</option>
                     <option value="widowed">Widowed</option>
-                    <option value="separated">Separated</option>
                   </select>
                 </div>
+
                 <div className="col">
                   <label>Occupation *</label>
                   <input
@@ -383,13 +393,15 @@ export default function RegisterPage() {
                   />
                 </div>
 
-                {/* Family */}
+                {/* Family Details */}
                 <div className="col">
                   <label>Father's Name *</label>
                   <input
                     type="text"
                     value={formData.fatherName}
-                    onChange={(e) => handleInputChange("fatherName", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("fatherName", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -409,7 +421,9 @@ export default function RegisterPage() {
                   <input
                     type="text"
                     value={formData.motherName}
-                    onChange={(e) => handleInputChange("motherName", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("motherName", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -424,20 +438,59 @@ export default function RegisterPage() {
                     required
                   />
                 </div>
+
                 <div className="col">
-                  <label>Siblings *</label>
+                  <label>Elder Brothers</label>
                   <input
                     type="number"
-                    value={formData.siblings}
-                    onChange={(e) => handleInputChange("siblings", e.target.value)}
-                    required
+                    value={formData.elderBrothers}
+                    onChange={(e) =>
+                      handleInputChange("elderBrothers", e.target.value)
+                    }
+                    min="0"
                   />
                 </div>
+                <div className="col">
+                  <label>Elder Sisters</label>
+                  <input
+                    type="number"
+                    value={formData.elderSisters}
+                    onChange={(e) =>
+                      handleInputChange("elderSisters", e.target.value)
+                    }
+                    min="0"
+                  />
+                </div>
+                <div className="col">
+                  <label>Younger Brothers</label>
+                  <input
+                    type="number"
+                    value={formData.youngerBrothers}
+                    onChange={(e) =>
+                      handleInputChange("youngerBrothers", e.target.value)
+                    }
+                    min="0"
+                  />
+                </div>
+                <div className="col">
+                  <label>Younger Sisters</label>
+                  <input
+                    type="number"
+                    value={formData.youngerSisters}
+                    onChange={(e) =>
+                      handleInputChange("youngerSisters", e.target.value)
+                    }
+                    min="0"
+                  />
+                </div>
+
                 <div className="col">
                   <label>Family Type *</label>
                   <select
                     value={formData.familyType}
-                    onChange={(e) => handleInputChange("familyType", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("familyType", e.target.value)
+                    }
                     required
                   >
                     <option value="">Select Family Type</option>
@@ -484,7 +537,9 @@ export default function RegisterPage() {
                   <input
                     type="text"
                     value={formData.city}
-                    onChange={(e) => handleInputChange("city", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("city", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -493,7 +548,9 @@ export default function RegisterPage() {
                   <input
                     type="text"
                     value={formData.state}
-                    onChange={(e) => handleInputChange("state", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("state", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -501,7 +558,9 @@ export default function RegisterPage() {
                   <label>Country *</label>
                   <select
                     value={formData.country}
-                    onChange={(e) => handleInputChange("country", e.target.value)}
+                    onChange={(e) =>
+                      handleInputChange("country", e.target.value)
+                    }
                     required
                   >
                     <option value="India">India</option>
@@ -574,7 +633,8 @@ export default function RegisterPage() {
               </button>
             ) : (
               <button type="submit" className="btn-pink" disabled={loading}>
-                {loading ? "Creating..." : "Create Profile"} <Heart size={16} />
+                {loading ? "Creating..." : "Create Profile"}{" "}
+                <ArrowRight size={16} />
               </button>
             )}
           </div>
